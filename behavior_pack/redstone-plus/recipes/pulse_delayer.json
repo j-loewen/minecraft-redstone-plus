@@ -1,0 +1,26 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shapeless": {
+        "description": {
+            "identifier": "byteforgelabs:pulse_delayer_recipe"
+        },
+        "tags": ["crafting_table"],
+        "ingredients": [
+            {
+                "item": "minecraft:repeater"
+            },
+            {
+                "item": "minecraft:repeater"
+            }
+        ],
+        "result": {
+            "item": "byteforgelabs:pulse_delayer",
+            "count": 1
+        },
+        "unlock": [
+            {
+                "item": "minecraft:repeater"
+            }
+        ]
+    }
+}

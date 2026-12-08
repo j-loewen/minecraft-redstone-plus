@@ -1,0 +1,53 @@
+{
+    "format_version": "1.26.60",
+    "minecraft:block": {
+        "description": {
+            "identifier": "byteforgelabs:chunk_loader",
+            "menu_category": {
+                "category": "items"
+            },
+            "states": {
+                "byteforgelabs:active": [false, true]
+            }
+        },
+        "components": {
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "byteforgelabs_chunk_loader",
+                    "render_method": "opaque"
+                }
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 5
+            },
+            "minecraft:redstone_consumer": {
+                "min_power": 0
+            },
+            "minecraft:tick": {
+                "interval_range": [20, 20],
+                "looping": true
+            },
+            "minecraft:movable": {
+                "movement_type": "immovable"
+            },
+            "byteforgelabs:chunk_loader": {},
+            "minecraft:destructible_by_explosion": false,
+            "minecraft:tags": ["minecraft:is_pickaxe_item_destructible"]
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('byteforgelabs:active')",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "byteforgelabs_chunk_loader_on",
+                            "render_method": "opaque"
+                        }
+                    },
+                    "minecraft:light_emission": 15
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "resource_pack_name": "pack.name",
+    "texture_name": "atlas.terrain",
+    "padding": 8,
+    "num_mip_levels": 4,
+    "texture_data": {
+        "byteforgelabs_pulse_timer_top": {
+            "textures": "textures/blocks/pulse_timer_top"
+        },
+        "byteforgelabs_pulse_timer_top_on": {
+            "textures": "textures/blocks/pulse_timer_top_on"
+        },
+        "byteforgelabs_pulse_timer_side": {
+            "textures": "textures/blocks/pulse_timer_side"
+        },
+        "byteforgelabs_pulse_extender_top": {
+            "textures": "textures/blocks/pulse_extender_top"
+        },
+        "byteforgelabs_pulse_extender_top_on": {
+            "textures": "textures/blocks/pulse_extender_top_on"
+        },
+        "byteforgelabs_pulse_delayer_top": {
+            "textures": "textures/blocks/pulse_delayer_top"
+        },
+        "byteforgelabs_pulse_delayer_top_on": {
+            "textures": "textures/blocks/pulse_delayer_top_on"
+        },
+        "byteforgelabs_chunk_loader": {
+            "textures": "textures/blocks/chunk_loader"
+        },
+        "byteforgelabs_chunk_loader_on": {
+            "textures": "textures/blocks/chunk_loader_on"
+        }
+    }
+}

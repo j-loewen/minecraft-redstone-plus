@@ -1,0 +1,32 @@
+{
+    "name": "redstone-plus",
+    "version": "1.0.0",
+    "productName": "Redstone +",
+    "description": "Adds new redstone components and tools.",
+    "private": true,
+    "devDependencies": {
+        "@minecraft/core-build-tasks": "^5.7.1",
+        "@typescript-eslint/eslint-plugin": "^8.75.0",
+        "@typescript-eslint/parser": "^8.75.0",
+        "eslint-plugin-minecraft-linting": "^2.0.13",
+        "source-map": "^0.8.0",
+        "ts-node": "^10.9.2",
+        "typescript": "^6.0.3"
+    },
+    "scripts": {
+        "setup": "node setup.mjs",
+        "lint": "just-scripts lint --esm",
+        "build": "just-scripts build --esm",
+        "clean": "just-scripts clean --esm",
+        "local-deploy": "just-scripts local-deploy --esm",
+        "mcaddon": "just-scripts mcaddon --esm",
+        "enablemcloopback": "CheckNetIsolation.exe LoopbackExempt -a -p=S-1-15-2-1958404141-86561845-1752920682-3514627264-368642714-62675701-733520436",
+        "enablemcpreviewloopback": "CheckNetIsolation.exe LoopbackExempt -a -p=S-1-15-2-424268864-5579737-879501358-346833251-474568803-887069379-4040235476"
+    },
+    "dependencies": {
+        "@minecraft/math": "^2.4.1",
+        "@minecraft/server": "^2.11.0",
+        "@minecraft/server-ui": "^2.3.0",
+        "@minecraft/vanilla-data": "^1.26.60"
+    }
+}
