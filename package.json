@@ -14,7 +14,6 @@
         "typescript": "^6.0.3"
     },
     "scripts": {
-        "setup": "node setup.mjs",
         "lint": "just-scripts lint --esm",
         "build": "just-scripts build --esm",
         "clean": "just-scripts clean --esm",

@@ -1,6 +1,6 @@
 ---
 name: bedrock-addon
-description: Step-by-step procedures for this Minecraft Bedrock add-on repo. Use when initializing the project (files still contain placeholders like [ADDON-NAME], or the user asks to run setup), when adding a new item, block, recipe or entity across the behavior and resource packs, or when bumping the @minecraft/server version. General repo conventions are in AGENTS.md.
+description: Step-by-step procedures for this Minecraft Bedrock add-on repo. Use when adding a new item, block, recipe or entity across the behavior and resource packs, or when bumping the @minecraft/server version. General repo conventions are in AGENTS.md.
 ---
 
 # Bedrock add-on procedures
@@ -8,30 +8,6 @@ description: Step-by-step procedures for this Minecraft Bedrock add-on repo. Use
 Repo-wide rules (layout, commands, coding conventions, manifest rules) are in `AGENTS.md`. This skill holds the multi-step procedures.
 
 `<pack-name>` below is `PROJECT_NAME` from `.env`, which is also the folder name under `behavior_pack/` and `resource_pack/`.
-
-## Initialize the project
-
-**Detect:** search the repo (excluding `node_modules`) for `[ADDON-NAME]`. If there are no hits, the project is already initialized: skip this section.
-
-**If placeholders remain, ask the user** whether to initialize now, and collect three values: add-on name, description, author.
-
-Then run the real script rather than editing the files by hand, so behavior stays in sync with `setup.mjs`. Pass the three values as arguments (without arguments it prompts interactively, which an agent can't answer; piping answers into stdin does not work and silently changes nothing):
-
-```bash
-node setup.mjs "My Add-on" "What it does" "Author Name"
-```
-
-Read its output and report the generated UUIDs and the new folder name. What the script does, for explaining results or debugging failures:
-
-- Generates a behavior-pack UUID and a resource-pack UUID, plus a fresh UUID for every `[ADDON-RANDOM-UUID]` occurrence (module ids).
-- Derives the folder name: lowercase, whitespace to `-`, anything outside `[a-z0-9-_]` removed.
-- Replaces placeholders in `package.json`, `.env`, both `manifest.json` files and both `texts/en_US.lang` files. `[ADDON-NAME-CLEAN]` (in `.env` `PROJECT_NAME`) gets the cleaned folder name.
-- Renames `behavior_pack/addon` and `resource_pack/addon` to the cleaned name, unless the target already exists (it warns and skips).
-
-After it finishes:
-
-1. `package-lock.json` still says `"name": "[ADDON-NAME]"`; the script doesn't touch it. Run `npm install` to resync it.
-2. Run `npm run build` to confirm the project builds with the new `.env`.
 
 ## Add an item
 

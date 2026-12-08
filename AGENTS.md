@@ -2,7 +2,7 @@
 
 Minecraft Bedrock Edition add-on: a behavior pack and a resource pack, with gameplay logic written in TypeScript against the `@minecraft/server` Script API.
 
-This repo is a starter kit. Until `npm run setup` has been run, files contain placeholders such as `[ADDON-NAME]` and both pack folders are named `addon`. If you find placeholders, the project is not initialized yet: ask the user before initializing it (see the `bedrock-addon` skill in `.claude/skills/`).
+The add-on is "Redstone +" (`<pack-name>` = `redstone-plus`): custom redstone component blocks (Pulse Timer, Pulse Extender, Pulse Delayer, Chunk Loader). Step-by-step procedures for adding content are in the `bedrock-addon` skill in `.claude/skills/`.
 
 ## Layout
 
@@ -16,7 +16,6 @@ resource_pack/<pack-name>/     manifest.json, textures/, models/, texts/
 dist/                          build output (gitignored)
 .env                           PROJECT_NAME (= <pack-name>), MINECRAFT_PRODUCT, CUSTOM_DEPLOYMENT_PATH
 just.config.ts                 build, deploy and package tasks
-setup.mjs                      one-time initialization (npm run setup)
 ```
 
 `<pack-name>` is the value of `PROJECT_NAME` in `.env`; `just.config.ts` uses it to find both pack folders, so the folder names and `.env` must always agree.

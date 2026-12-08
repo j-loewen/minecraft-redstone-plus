@@ -1,8 +1,19 @@
-# Minecraft Bedrock Add-on Starter
+# Redstone +
 
-A starter kit for Minecraft Bedrock Edition add-ons: a behavior pack and a resource pack, with gameplay logic written in TypeScript against the [Script API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/).
+A Minecraft Bedrock Edition add-on with new redstone components: a behavior pack and a resource pack, with the logic written in TypeScript against the [Script API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/).
 
 It targets Minecraft Bedrock **1.26.60** or newer (`@minecraft/server` 2.11.0, `@minecraft/server-ui` 2.3.0).
+
+## Components
+
+| Block | What it does | Recipe (shapeless) |
+|---|---|---|
+| **Pulse Timer** | While powered from the back, sends a 0.1 s pulse at the input's strength out of the front, immediately and then every interval. | Repeater + Clock |
+| **Pulse Extender** | Passes the input through and keeps the output on for a set time after the input ends; every new pulse restarts the extension. | Repeater + Redstone Torch |
+| **Pulse Delayer** | Replays the input (strength and duration) after a set delay. | Repeater + Repeater |
+| **Chunk Loader** | Full block: while it receives a redstone signal on any side, it keeps a square of chunks (1×1 up to 15×15) loaded. | Redstone Lamp + Eye of Ender |
+
+Use (right-click) a block to open its settings. The three pulse components use minutes, seconds and redstone ticks (up to 9 m 59.9 s). Timers pause while their area is unloaded and keep their state across world reloads.
 
 ## Prerequisites
 
@@ -20,21 +31,7 @@ TypeScript is installed locally with the other dependencies; a global install is
     npm install
     ```
 
-2. Initialize the add-on. This runs once, on a fresh copy of the starter kit:
-
-    ```powershell
-    npm run setup
-    ```
-
-    It asks for the add-on's name, description and author, then:
-
-    - replaces the `[ADDON-…]` placeholders in `package.json`, `.env`, both manifests and both language files;
-    - generates new UUIDs for both packs and their modules;
-    - renames `behavior_pack/addon` and `resource_pack/addon` to a folder name derived from the add-on name (e.g. "My Add-on" becomes `my-add-on`).
-
-    To skip the prompts, pass the three values directly: `node setup.mjs "My Add-on" "What it does" "Author Name"`.
-
-3. Choose where to deploy in `.env`:
+2. Choose where to deploy in `.env`:
 
     | `MINECRAFT_PRODUCT` | Deploys to |
     |---|---|
@@ -43,13 +40,13 @@ TypeScript is installed locally with the other dependencies; a global install is
     | `BedrockUWP` / `PreviewUWP` | Older Microsoft Store installs |
     | `Custom` | The folder in `CUSTOM_DEPLOYMENT_PATH`, e.g. a dedicated server |
 
-4. Start developing:
+3. Start developing:
 
     ```powershell
-    npm run local-deploy
+    npm run local-deploy -- --watch
     ```
 
-    This builds the add-on, copies both packs into Minecraft's development pack folders, and keeps watching for changes. Enable both packs on a world, then run `/reload` in-game after each change to pick up new scripts.
+    This builds the add-on, copies both packs into Minecraft's development pack folders, and keeps watching for changes. Enable both packs on a world, then run `/reload` in-game after each script change. Changes to block or item JSON need the world to be closed and reopened.
 
 ## Commands
 
@@ -57,7 +54,7 @@ TypeScript is installed locally with the other dependencies; a global install is
 |---|---|
 | `npm run build` | Type-checks the scripts and bundles `scripts/main.ts` into `dist/scripts/main.js` |
 | `npm run lint` | Runs ESLint (including the Minecraft linting rules) and checks Prettier formatting |
-| `npm run local-deploy` | Builds and deploys to Minecraft, then rebuilds on every change |
+| `npm run local-deploy` | Builds and deploys to Minecraft once; add `-- --watch` to keep rebuilding on every change |
 | `npm run mcaddon` | Builds and packages both packs into `dist/packages/<name>.mcaddon` for distribution |
 | `npm run clean` | Removes build output and deployed copies |
 | `npm run enablemcloopback` | Allows the script debugger to connect to Minecraft (run once, as administrator) |
@@ -67,10 +64,11 @@ TypeScript is installed locally with the other dependencies; a global install is
 
 ```text
 scripts/                  TypeScript source
-    main.ts               entry point: subscribes to world events
-    utils/                helper classes (blocks, containers, entities, forms, items, players, text, vectors)
-behavior_pack/<name>/     manifest, items, recipes, blocks, entities, functions
-resource_pack/<name>/     manifest, textures, models, language files
+    main.ts               entry point: registers the block components and subscribes to world events
+    components/           one class per custom block (PulseTimer, PulseExtender, PulseDelayer, ChunkLoader)
+    utils/                helper classes (blocks, containers, entities, forms, items, players, text, vectors, redstone components)
+behavior_pack/redstone-plus/   manifest, blocks, recipes
+resource_pack/redstone-plus/   manifest, textures, models, language files
 dist/                     build output (not committed)
 ```
 
