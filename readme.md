@@ -2,7 +2,7 @@
 
 A Minecraft Bedrock Edition add-on with new redstone components: a behavior pack and a resource pack, with the logic written in TypeScript against the [Script API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/).
 
-It targets Minecraft Bedrock **1.26.60** or newer (`@minecraft/server` 2.11.0, `@minecraft/server-ui` 2.3.0).
+It targets Minecraft Bedrock **1.26.70** or newer (`@minecraft/server` 2.12.0, `@minecraft/server-ui` 2.4.0).
 
 ## Components
 
@@ -19,7 +19,7 @@ Use (right-click) a block to open its settings. The three pulse components use m
 
 - [Node.js](https://nodejs.org/) LTS (20 or newer)
 - [Visual Studio Code](https://code.visualstudio.com/), with the [Minecraft Bedrock Debugger](https://marketplace.visualstudio.com/items?itemName=mojang-studios.minecraft-debugger) extension if you want to debug scripts
-- Minecraft Bedrock Edition 1.26.60 or newer
+- Minecraft Bedrock Edition 1.26.70 or newer
 
 TypeScript is installed locally with the other dependencies; a global install isn't needed.
 

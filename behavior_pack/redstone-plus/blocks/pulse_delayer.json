@@ -7,6 +7,7 @@
                 "category": "items"
             },
             "states": {
+                "byteforgelabs:powered": [false, true],
                 "byteforgelabs:output": {
                     "values": {
                         "min": 0,
@@ -98,7 +99,37 @@
                 }
             },
             {
-                "condition": "q.block_state('byteforgelabs:output') > 0",
+                "condition": "q.block_state('byteforgelabs:powered') && q.block_state('byteforgelabs:output') == 0",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "byteforgelabs_pulse_timer_side",
+                            "render_method": "opaque"
+                        },
+                        "up": {
+                            "texture": "byteforgelabs_pulse_delayer_top_in",
+                            "render_method": "opaque"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "!q.block_state('byteforgelabs:powered') && q.block_state('byteforgelabs:output') > 0",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "byteforgelabs_pulse_timer_side",
+                            "render_method": "opaque"
+                        },
+                        "up": {
+                            "texture": "byteforgelabs_pulse_delayer_top_out",
+                            "render_method": "opaque"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:powered') && q.block_state('byteforgelabs:output') > 0",
                 "components": {
                     "minecraft:material_instances": {
                         "*": {

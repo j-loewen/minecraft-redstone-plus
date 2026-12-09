@@ -1,4 +1,4 @@
-import { Block, BlockPermutation, Dimension, Player, Vector3, world } from "@minecraft/server";
+import { Block, BlockPermutation, Dimension, Player, Vector3, system, world } from "@minecraft/server";
 import { CustomForm, ObservableUIRawMessage } from "@minecraft/server-ui";
 import { Vector3Utils } from "@minecraft/math";
 import { BlockUtils } from "./blockUtils";
@@ -66,6 +66,50 @@ export class RedstoneComponentUtils {
         } catch {
             return undefined;
         }
+    }
+
+    /** How often (in game ticks) a block checks that its scheduled named ticks still exist. */
+    public static readonly MAINTENANCE_INTERVAL = 20;
+
+    /**
+     * Schedules a named tick on the block (delivered to the component's `onNamedTick`).
+     * Returns false if it could not be scheduled (e.g. the block is in an unloaded chunk).
+     */
+    public static schedule(block: Block, name: string, delay: number): boolean {
+        try {
+            block.scheduleNamedTick(name, Math.max(1, Math.round(delay)));
+            return true;
+        } catch {
+            return false;
+        }
+    }
+
+    /** Ticks left until the named tick fires, or undefined if none is scheduled. */
+    public static getRemaining(block: Block, name: string): number | undefined {
+        try {
+            return block.getAllScheduledNamedTicks().find((t) => t.eventName === name)?.tickDelay;
+        } catch {
+            return undefined;
+        }
+    }
+
+    public static unschedule(block: Block, ...names: string[]): void {
+        try {
+            for (const name of names) block.removeScheduledNamedTicks(name);
+        } catch {
+            // block gone or chunk unloaded: nothing left to remove
+        }
+    }
+
+    /**
+     * True on one tick per MAINTENANCE_INTERVAL for this block (spread by position so not all blocks check at once).
+     * Used to repair a block whose scheduled tick got lost, without paying for the check every tick.
+     */
+    public static isMaintenanceTick(block: Block): boolean {
+        const n = system.currentTick + block.x * 7 + block.z * 13;
+        const interval = RedstoneComponentUtils.MAINTENANCE_INTERVAL;
+
+        return ((n % interval) + interval) % interval === 0;
     }
 
     public static getKey(componentId: string, dimension: Dimension, location: Vector3, field: string): string {

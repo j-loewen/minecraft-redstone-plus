@@ -8,6 +8,7 @@ import {
     PlayerPlaceBlockAfterEvent,
     PlayerSpawnAfterEvent,
     BlockComponentBlockBreakEvent,
+    BlockComponentNamedTickEvent,
     BlockComponentPlayerInteractEvent,
     BlockComponentRedstoneUpdateEvent,
     BlockComponentTickEvent,
@@ -25,16 +26,19 @@ import { PulseTimer } from "./components/pulseTimer";
 system.beforeEvents.startup.subscribe((event: StartupEvent) => {
     event.blockComponentRegistry.registerCustomComponent(PulseTimer.COMPONENT_ID, {
         onTick: (e: BlockComponentTickEvent) => PulseTimer.onTick(e),
+        onNamedTick: (e: BlockComponentNamedTickEvent) => PulseTimer.onNamedTick(e),
         onPlayerInteract: (e: BlockComponentPlayerInteractEvent) => PulseTimer.onPlayerInteract(e),
         onBreak: (e: BlockComponentBlockBreakEvent) => PulseTimer.onBreak(e)
     });
     event.blockComponentRegistry.registerCustomComponent(PulseExtender.COMPONENT_ID, {
         onTick: (e: BlockComponentTickEvent) => PulseExtender.onTick(e),
+        onNamedTick: (e: BlockComponentNamedTickEvent) => PulseExtender.onNamedTick(e),
         onPlayerInteract: (e: BlockComponentPlayerInteractEvent) => PulseExtender.onPlayerInteract(e),
         onBreak: (e: BlockComponentBlockBreakEvent) => PulseExtender.onBreak(e)
     });
     event.blockComponentRegistry.registerCustomComponent(PulseDelayer.COMPONENT_ID, {
         onTick: (e: BlockComponentTickEvent) => PulseDelayer.onTick(e),
+        onNamedTick: (e: BlockComponentNamedTickEvent) => PulseDelayer.onNamedTick(e),
         onPlayerInteract: (e: BlockComponentPlayerInteractEvent) => PulseDelayer.onPlayerInteract(e),
         onBreak: (e: BlockComponentBlockBreakEvent) => PulseDelayer.onBreak(e)
     });

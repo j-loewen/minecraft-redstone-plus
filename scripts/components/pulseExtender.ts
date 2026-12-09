@@ -1,4 +1,12 @@
-import { BlockComponentBlockBreakEvent, BlockComponentPlayerInteractEvent, BlockComponentTickEvent, Dimension, Player, Vector3 } from "@minecraft/server";
+import {
+    BlockComponentBlockBreakEvent,
+    BlockComponentNamedTickEvent,
+    BlockComponentPlayerInteractEvent,
+    BlockComponentTickEvent,
+    Dimension,
+    Player,
+    Vector3
+} from "@minecraft/server";
 import { RedstoneComponentUtils, TimingConfig } from "../utils/redstoneComponentUtils";
 
 /**
@@ -6,12 +14,14 @@ import { RedstoneComponentUtils, TimingConfig } from "../utils/redstoneComponent
  * and keeps outputting that strength for the configured time after the input turns off.
  * Every new incoming pulse restarts the extension.
  *
- * Per-block data lives in block states (`powered` = input is on, `output`) and world dynamic properties
- * keyed by position (`interval` = extension time, `remaining`), so the countdown pauses while the
- * chunk is unloaded and survives world reloads.
+ * The per-tick `onTick` only watches the input (read-only unless it changes). When the input turns off it
+ * schedules the named tick `off`, which ends the extension. Per-block data: block states (`powered` = input
+ * is on, `output`) and the `interval` (extension time) world dynamic property.
  */
 export class PulseExtender {
     public static readonly COMPONENT_ID = "byteforgelabs:pulse_extender";
+
+    public static readonly TICK_OFF = "off";
 
     public static readonly TIMING: TimingConfig = {
         componentId: PulseExtender.COMPONENT_ID,
@@ -28,34 +38,36 @@ export class PulseExtender {
         // Back neighbour not readable (e.g. in an unloaded chunk): keep everything as it is.
         if (input === undefined) return;
 
-        const remainingKey = RedstoneComponentUtils.getKey(PulseExtender.COMPONENT_ID, block.dimension, block.location, "remaining");
-
         // Input on: pass it through and cancel any running extension (a new pulse resets the timer).
         if (input > 0) {
             if (!powered || output !== input) {
                 RedstoneComponentUtils.setStates(block, { [RedstoneComponentUtils.STATE_POWERED]: true, [RedstoneComponentUtils.STATE_OUTPUT]: input });
             }
-            if (!powered) RedstoneComponentUtils.setNumber(remainingKey, undefined);
+            if (!powered) RedstoneComponentUtils.unschedule(block, PulseExtender.TICK_OFF);
             return;
         }
 
-        // Input just turned off: keep the output and start the extension countdown.
+        // Input just turned off: keep the output and start the extension.
         if (powered) {
             RedstoneComponentUtils.setStates(block, { [RedstoneComponentUtils.STATE_POWERED]: false });
-            RedstoneComponentUtils.setNumber(remainingKey, RedstoneComponentUtils.getTiming(PulseExtender.TIMING, block.dimension, block.location));
+            RedstoneComponentUtils.schedule(block, PulseExtender.TICK_OFF, RedstoneComponentUtils.getTiming(PulseExtender.TIMING, block.dimension, block.location));
             return;
         }
 
-        if (output === 0) return;
-
-        // Extending: count down, then switch off.
-        const remaining = (RedstoneComponentUtils.getNumber(remainingKey) ?? 1) - 1;
-        if (remaining <= 0) {
-            RedstoneComponentUtils.setStates(block, { [RedstoneComponentUtils.STATE_OUTPUT]: 0 });
-            RedstoneComponentUtils.setNumber(remainingKey, undefined);
-        } else {
-            RedstoneComponentUtils.setNumber(remainingKey, remaining);
+        // Extending: repair a lost `off` tick (e.g. an older world), checked only now and then.
+        if (output !== 0 && RedstoneComponentUtils.isMaintenanceTick(block) && !block.hasScheduledNamedTick(PulseExtender.TICK_OFF)) {
+            RedstoneComponentUtils.schedule(block, PulseExtender.TICK_OFF, 1);
         }
+    }
+
+    public static onNamedTick(event: BlockComponentNamedTickEvent): void {
+        if (!event.isMine() || event.name !== PulseExtender.TICK_OFF) return;
+
+        const { powered, output } = RedstoneComponentUtils.readStates(event.block);
+        // Input came back meanwhile: the output follows the input again.
+        if (powered || output === 0) return;
+
+        RedstoneComponentUtils.setStates(event.block, { [RedstoneComponentUtils.STATE_OUTPUT]: 0 });
     }
 
     public static onPlayerInteract(event: BlockComponentPlayerInteractEvent): void {
@@ -64,6 +76,7 @@ export class PulseExtender {
     }
 
     public static onBreak(event: BlockComponentBlockBreakEvent): void {
+        // "remaining" is only cleaned up for worlds from before the scheduled-tick version.
         RedstoneComponentUtils.clearData(PulseExtender.COMPONENT_ID, event.dimension, event.block.location, ["interval", "remaining"]);
     }
 
@@ -72,10 +85,12 @@ export class PulseExtender {
         if (saved === undefined) return;
 
         // A running extension never lasts longer than the new setting.
-        const remainingKey = RedstoneComponentUtils.getKey(PulseExtender.COMPONENT_ID, dimension, location, "remaining");
-        const remaining = RedstoneComponentUtils.getNumber(remainingKey);
+        const block = dimension.getBlock(location);
+        if (!block) return;
+        const remaining = RedstoneComponentUtils.getRemaining(block, PulseExtender.TICK_OFF);
         if (remaining !== undefined && remaining > saved) {
-            RedstoneComponentUtils.setNumber(remainingKey, saved);
+            RedstoneComponentUtils.unschedule(block, PulseExtender.TICK_OFF);
+            RedstoneComponentUtils.schedule(block, PulseExtender.TICK_OFF, saved);
         }
     }
 }

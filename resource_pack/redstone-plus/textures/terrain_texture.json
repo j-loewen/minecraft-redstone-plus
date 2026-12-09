@@ -7,6 +7,12 @@
         "byteforgelabs_pulse_timer_top": {
             "textures": "textures/blocks/pulse_timer_top"
         },
+        "byteforgelabs_pulse_timer_top_in": {
+            "textures": "textures/blocks/pulse_timer_top_in"
+        },
+        "byteforgelabs_pulse_timer_top_out": {
+            "textures": "textures/blocks/pulse_timer_top_out"
+        },
         "byteforgelabs_pulse_timer_top_on": {
             "textures": "textures/blocks/pulse_timer_top_on"
         },
@@ -16,11 +22,23 @@
         "byteforgelabs_pulse_extender_top": {
             "textures": "textures/blocks/pulse_extender_top"
         },
+        "byteforgelabs_pulse_extender_top_in": {
+            "textures": "textures/blocks/pulse_extender_top_in"
+        },
+        "byteforgelabs_pulse_extender_top_out": {
+            "textures": "textures/blocks/pulse_extender_top_out"
+        },
         "byteforgelabs_pulse_extender_top_on": {
             "textures": "textures/blocks/pulse_extender_top_on"
         },
         "byteforgelabs_pulse_delayer_top": {
             "textures": "textures/blocks/pulse_delayer_top"
+        },
+        "byteforgelabs_pulse_delayer_top_in": {
+            "textures": "textures/blocks/pulse_delayer_top_in"
+        },
+        "byteforgelabs_pulse_delayer_top_out": {
+            "textures": "textures/blocks/pulse_delayer_top_out"
         },
         "byteforgelabs_pulse_delayer_top_on": {
             "textures": "textures/blocks/pulse_delayer_top_on"

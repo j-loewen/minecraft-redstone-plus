@@ -5,7 +5,7 @@
         "name": "pack.name",
         "uuid": "9737dcf1-7c80-44bc-a12e-1ca3e991e0f9",
         "version": [1, 0, 0],
-        "min_engine_version": [1, 26, 60]
+        "min_engine_version": [1, 26, 70]
     },
     "dependencies": [
         {
@@ -14,11 +14,11 @@
         },
         {
             "module_name": "@minecraft/server",
-            "version": "2.11.0"
+            "version": "2.12.0"
         },
         {
             "module_name": "@minecraft/server-ui",
-            "version": "2.3.0"
+            "version": "2.4.0"
         }
     ],
     "modules": [
