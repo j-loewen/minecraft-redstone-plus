@@ -20,9 +20,9 @@ import { ChunkLoader } from "./components/chunkLoader";
 import { PulseDelayer } from "./components/pulseDelayer";
 import { PulseExtender } from "./components/pulseExtender";
 import { PulseTimer } from "./components/pulseTimer";
-import { RemoteReceiver } from "./components/remoteReceiver";
-import { RemoteSender } from "./components/remoteSender";
-import { RemoteLinkUtils } from "./utils/remoteLinkUtils";
+import { WirelessReceiver } from "./components/wirelessReceiver";
+import { WirelessTransmitter } from "./components/wirelessTransmitter";
+import { WirelessLinkUtils } from "./utils/wirelessLinkUtils";
 
 // Custom block components must be registered during startup, before the world loads,
 // so this is the one subscription that can't live inside the worldLoad block below.
@@ -51,21 +51,21 @@ system.beforeEvents.startup.subscribe((event: StartupEvent) => {
         onPlayerInteract: (e: BlockComponentPlayerInteractEvent) => ChunkLoader.onPlayerInteract(e),
         onBreak: (e: BlockComponentBlockBreakEvent) => ChunkLoader.onBreak(e)
     });
-    event.blockComponentRegistry.registerCustomComponent(RemoteSender.COMPONENT_ID, {
-        onTick: (e: BlockComponentTickEvent) => RemoteSender.onTick(e),
-        onPlayerInteract: (e: BlockComponentPlayerInteractEvent) => RemoteSender.onPlayerInteract(e),
-        onBreak: (e: BlockComponentBlockBreakEvent) => RemoteSender.onBreak(e)
+    event.blockComponentRegistry.registerCustomComponent(WirelessTransmitter.COMPONENT_ID, {
+        onTick: (e: BlockComponentTickEvent) => WirelessTransmitter.onTick(e),
+        onPlayerInteract: (e: BlockComponentPlayerInteractEvent) => WirelessTransmitter.onPlayerInteract(e),
+        onBreak: (e: BlockComponentBlockBreakEvent) => WirelessTransmitter.onBreak(e)
     });
-    event.blockComponentRegistry.registerCustomComponent(RemoteReceiver.COMPONENT_ID, {
-        onTick: (e: BlockComponentTickEvent) => RemoteReceiver.onTick(e),
-        onPlayerInteract: (e: BlockComponentPlayerInteractEvent) => RemoteReceiver.onPlayerInteract(e)
+    event.blockComponentRegistry.registerCustomComponent(WirelessReceiver.COMPONENT_ID, {
+        onTick: (e: BlockComponentTickEvent) => WirelessReceiver.onTick(e),
+        onPlayerInteract: (e: BlockComponentPlayerInteractEvent) => WirelessReceiver.onPlayerInteract(e)
     });
 });
 
 world.afterEvents.worldLoad.subscribe(() => {
     ChunkLoader.restoreAll();
     system.runInterval(() => ChunkLoader.cleanup(), ChunkLoader.CLEANUP_INTERVAL);
-    system.runInterval(() => RemoteLinkUtils.cleanup(), RemoteLinkUtils.CLEANUP_INTERVAL);
+    system.runInterval(() => WirelessLinkUtils.cleanup(), WirelessLinkUtils.CLEANUP_INTERVAL);
 
     // world.afterEvents.playerBreakBlock.subscribe(async (event: PlayerBreakBlockAfterEvent) => {});
     // world.afterEvents.playerHotbarSelectedSlotChange.subscribe((event: PlayerHotbarSelectedSlotChangeAfterEvent) => {});

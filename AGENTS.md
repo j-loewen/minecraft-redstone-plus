@@ -2,7 +2,7 @@
 
 Minecraft Bedrock Edition add-on: a behavior pack and a resource pack, with gameplay logic written in TypeScript against the `@minecraft/server` Script API.
 
-The add-on is "Redstone +" (`<pack-name>` = `redstone-plus`): custom redstone component blocks (Pulse Timer, Pulse Extender, Pulse Delayer, Chunk Loader). Step-by-step procedures for adding content are in the `bedrock-addon` skill in `.claude/skills/`.
+The add-on is "Redstone Plus" (`<pack-name>` = `redstone-plus`): custom redstone component blocks (Pulse Timer, Pulse Extender, Pulse Delayer, Wireless Transmitter, Wireless Receiver, Chunk Loader). Step-by-step procedures for adding content are in the `bedrock-addon` skill in `.claude/skills/`.
 
 ## Layout
 

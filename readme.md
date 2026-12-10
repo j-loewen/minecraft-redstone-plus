@@ -1,101 +1,82 @@
-# Redstone +
+# Redstone Plus
 
-A Minecraft Bedrock Edition add-on with new redstone components: a behavior pack and a resource pack, with the logic written in TypeScript against the [Script API](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/).
+**New redstone components for Minecraft Bedrock Edition: adjustable timers, pulse extenders and delays, a wireless redstone link, and a chunk loader.**
 
-It targets Minecraft Bedrock **1.26.70** or newer (`@minecraft/server` 2.12.0, `@minecraft/server-ui` 2.4.0).
+Every block is crafted in survival from vanilla items and is set up in an in-game menu. You don't need commands or experimental toggles.
 
-## Components
+## Blocks
 
-| Block | What it does | Recipe |
+### Pulse Timer
+
+A clock you can set. While it is powered from the back, it sends a short pulse (0.1 s) out of the front right away, then again after each interval. The pulse has the same strength as the input signal.
+
+### Pulse Extender
+
+Passes its input straight through, then keeps the output on for the time you set after the input stops. Each new pulse starts the extension over, so a quick button press becomes a long signal.
+
+### Pulse Delayer
+
+Plays the input signal back after a set delay, at the same strength and for the same length. Unlike a chain of repeaters, a single block can delay a signal by up to almost 10 minutes.
+
+### Wireless Transmitter and Wireless Receiver
+
+Wireless redstone. A Wireless Transmitter passes the signal at its back to every Wireless Receiver on the same channel within 256 blocks in the same dimension. A receiver outputs from its front the strongest signal among the transmitters on its channel.
+
+- The two colour slots on top set the channel, giving 256 channels (16 × 16).
+- To change a slot, use a dye on the left or right slot as seen from behind the block. The dye is not used up.
+- Use the block with an empty hand to see its channel.
+
+### Chunk Loader
+
+A full block that keeps a square of chunks around it loaded while it gets a redstone signal from any side. Your farms and machines keep running when no player is nearby. Choose the area in its menu, from 1 × 1 up to 15 × 15 chunks.
+
+The menu shows how many chunks are already loaded and the world's maximum. A Chunk Loader that is powered but has no room left waits and turns on as soon as there is room again.
+
+## Settings
+
+Use a block (right-click on PC) to open its menu.
+
+- The **Pulse Timer**, **Pulse Extender** and **Pulse Delayer** take a time in minutes, seconds and redstone ticks (0.1 s), up to 9 min 59.9 s.
+- The **Chunk Loader** takes the size of the area to keep loaded.
+
+The blocks remember their settings and state when you leave and reload the world.
+
+## Crafting
+
+All recipes use a crafting table. The four pulse and wireless blocks share a frame: a copper nugget in each corner, plus one item on top and one in the centre.
+
+| Block | Top | Centre |
 |---|---|---|
-| **Pulse Timer** | While powered from the back, sends a 0.1 s pulse at the input's strength out of the front, immediately and then every interval. | Copper nugget in each corner, Clock on top, Repeater in the centre |
-| **Pulse Extender** | Passes the input through and keeps the output on for a set time after the input ends; every new pulse restarts the extension. | Copper nugget in each corner, Redstone Torch on top, Repeater in the centre |
-| **Pulse Delayer** | Replays the input (strength and duration) after a set delay. | Copper nugget in each corner, Repeater on top, Repeater in the centre |
-| **Chunk Loader** | Full block: while it receives a redstone signal on any side, it keeps a square of chunks (1×1 up to 15×15) loaded. | Redstone Lamp + Eye of Ender (shapeless) |
-| **Remote Sender** | Sends the signal at its back (strength and duration) to every Remote Receiver on the same channel within 256 blocks in the same dimension. | Copper nugget in each corner, Amethyst Shard on top, Redstone Torch in the centre |
-| **Remote Receiver** | Outputs from its front the strongest signal of the Remote Senders on its channel, one game tick later. | Copper nugget in each corner, Amethyst Shard on top, Redstone Dust in the centre |
+| Pulse Timer | Clock | Redstone Repeater |
+| Pulse Extender | Redstone Torch | Redstone Repeater |
+| Pulse Delayer | Redstone Repeater | Redstone Repeater |
+| Wireless Transmitter | Amethyst Shard | Redstone Torch |
+| Wireless Receiver | Amethyst Shard | Redstone Dust |
 
-Use (right-click) a block to open its settings. The three pulse components use minutes, seconds and redstone ticks (up to 9 m 59.9 s). Timers pause while their area is unloaded and keep their state across world reloads.
+**Chunk Loader:** Eye of Ender in the centre, a Diamond on each side (top, bottom, left and right), and Deepslate or Cobbled Deepslate in each corner (all four corners the same kind).
 
-Remote Senders and Receivers have two colour slots on top; together they set the channel (16 × 16 = 256 channels). Use a dye on the left or right slot (seen from behind the block) to change it; use the block with an empty hand to see its channel. The dye is not used up. A sender in an unloaded area keeps sending its last signal.
+The recipes appear in the recipe book once you have a Redstone Repeater (pulse blocks), an Amethyst Shard (wireless blocks) or an Eye of Ender (Chunk Loader).
 
-## Prerequisites
+## Installation
 
-- [Node.js](https://nodejs.org/) LTS (20 or newer)
-- [Visual Studio Code](https://code.visualstudio.com/), with the [Minecraft Bedrock Debugger](https://marketplace.visualstudio.com/items?itemName=mojang-studios.minecraft-debugger) extension if you want to debug scripts
-- Minecraft Bedrock Edition 1.26.70 or newer
+1. Download the `.mcaddon` file.
+2. Open it. On Windows, double-click the file. On mobile, open it with Minecraft. Minecraft imports both packs.
+3. In your world's settings, open **Behavior Packs** and activate **Redstone Plus**. Its resource pack is added automatically.
 
-TypeScript is installed locally with the other dependencies; a global install isn't needed.
+It works on new and existing worlds.
 
-## Getting started
+## Requirements
 
-1. Install the dependencies:
+- Minecraft Bedrock Edition **1.26.70** or newer
+- No experimental features
 
-    ```powershell
-    npm install
-    ```
+## Good to know
 
-2. Choose where to deploy in `.env`:
+- The Pulse Timer, Pulse Extender and Pulse Delayer pause while their chunk is unloaded and continue where they stopped.
+- A Wireless Transmitter in an unloaded chunk keeps sending its last signal.
+- Wireless links work only within the same dimension.
+- The Chunk Loader uses the game's ticking areas, so the world's ticking-area limit applies.
 
-    | `MINECRAFT_PRODUCT` | Deploys to |
-    |---|---|
-    | `BedrockGDK` (default) | Minecraft Bedrock (current Windows release) |
-    | `PreviewGDK` | Minecraft Bedrock Preview |
-    | `BedrockUWP` / `PreviewUWP` | Older Microsoft Store installs |
-    | `Custom` | The folder in `CUSTOM_DEPLOYMENT_PATH`, e.g. a dedicated server |
+## Support and source code
 
-3. Start developing:
-
-    ```powershell
-    npm run local-deploy -- --watch
-    ```
-
-    This builds the add-on, copies both packs into Minecraft's development pack folders, and keeps watching for changes. Enable both packs on a world, then run `/reload` in-game after each script change. Changes to block or item JSON need the world to be closed and reopened.
-
-## Commands
-
-| Command | What it does |
-|---|---|
-| `npm run build` | Type-checks the scripts and bundles `scripts/main.ts` into `dist/scripts/main.js` |
-| `npm run lint` | Runs ESLint (including the Minecraft linting rules) and checks Prettier formatting |
-| `npm run local-deploy` | Builds and deploys to Minecraft once; add `-- --watch` to keep rebuilding on every change |
-| `npm run mcaddon` | Builds and packages both packs into `dist/packages/<name>.mcaddon` for distribution |
-| `npm run clean` | Removes build output and deployed copies |
-| `npm run enablemcloopback` | Allows the script debugger to connect to Minecraft (run once, as administrator) |
-| `npm run enablemcpreviewloopback` | The same, for Minecraft Preview |
-
-## Project structure
-
-```text
-scripts/                  TypeScript source
-    main.ts               entry point: registers the block components and subscribes to world events
-    components/           one class per custom block (PulseTimer, PulseExtender, PulseDelayer, ChunkLoader, RemoteSender, RemoteReceiver)
-    utils/                helper classes (blocks, containers, entities, forms, items, players, text, vectors, redstone components, remote link channels)
-behavior_pack/redstone-plus/   manifest, blocks, recipes
-resource_pack/redstone-plus/   manifest, textures, models, language files
-dist/                     build output (not committed)
-```
-
-Write code only in `scripts/`; the compiled `main.js` is generated by the build.
-
-## Debugging
-
-1. Run `npm run enablemcloopback` once (as administrator).
-2. In VS Code, start the **Debug with Minecraft** launch configuration.
-3. In-game, connect with `/script debugger connect localhost 19144`.
-
-## Notes on the toolchain
-
-- **TypeScript is held at 6.0.** TypeScript 7 no longer ships the JavaScript API that `ts-node` (used to load `just.config.ts`) and typescript-eslint need, so the build and lint fail with it.
-- The npm scripts pass `--esm` to `just-scripts`. Without it, `ts-node` uses a module-resolution mode that TypeScript 6 rejects.
-
-## Resources
-
-- [Microsoft Learn: Minecraft creator documentation](https://learn.microsoft.com/en-us/minecraft/creator/)
-- [Bedrock Wiki](https://wiki.bedrock.dev/)
-- [Script API reference (jaylydev)](https://jaylydev.github.io/scriptapi-docs/)
-- [Latest Script API npm versions](https://waveplayz.github.io/ScriptApi-NPMs/)
-- [Vanilla Data reference](https://stirante.com/script/vanilla-data/) and [Math API](https://projectxero.top/sapi/original/modules/math.html)
-- [Mojang bedrock-samples](https://github.com/Mojang/bedrock-samples): vanilla packs, including [translations](https://github.com/Mojang/bedrock-samples/blob/main/resource_pack/texts/en_US.lang) and [textures](https://github.com/Mojang/bedrock-samples/tree/main/resource_pack/textures)
-- [Microsoft add-on starter](https://github.com/microsoft/minecraft-samples/blob/main/addon_starter/README.md)
-- [MC Utils](https://github.com/lpsmods/mc-utils)
+Report bugs and suggest features on [GitHub](https://github.com/j-loewen/minecraft-redstone-plus/issues). Developer documentation is in `DEVELOPMENT.md` in the repository.

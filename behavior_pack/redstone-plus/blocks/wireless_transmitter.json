@@ -2,7 +2,7 @@
     "format_version": "1.26.60",
     "minecraft:block": {
         "description": {
-            "identifier": "byteforgelabs:remote_sender",
+            "identifier": "byteforgelabs:wireless_transmitter",
             "menu_category": {
                 "category": "items"
             },
@@ -29,7 +29,7 @@
         },
         "components": {
             "minecraft:geometry": {
-                "identifier": "geometry.byteforgelabs.remote_link",
+                "identifier": "geometry.byteforgelabs.wireless_link",
                 "bone_visibility": {
                     "a_white": "q.block_state('byteforgelabs:color_a') == 0",
                     "a_orange": "q.block_state('byteforgelabs:color_a') == 1",
@@ -71,71 +71,71 @@
                     "render_method": "opaque"
                 },
                 "up": {
-                    "texture": "byteforgelabs_remote_sender_top",
+                    "texture": "byteforgelabs_wireless_transmitter_top",
                     "render_method": "opaque"
                 },
                 "dye_white": {
-                    "texture": "byteforgelabs_remote_link_dye_white",
+                    "texture": "byteforgelabs_wireless_link_dye_white",
                     "render_method": "opaque"
                 },
                 "dye_orange": {
-                    "texture": "byteforgelabs_remote_link_dye_orange",
+                    "texture": "byteforgelabs_wireless_link_dye_orange",
                     "render_method": "opaque"
                 },
                 "dye_magenta": {
-                    "texture": "byteforgelabs_remote_link_dye_magenta",
+                    "texture": "byteforgelabs_wireless_link_dye_magenta",
                     "render_method": "opaque"
                 },
                 "dye_light_blue": {
-                    "texture": "byteforgelabs_remote_link_dye_light_blue",
+                    "texture": "byteforgelabs_wireless_link_dye_light_blue",
                     "render_method": "opaque"
                 },
                 "dye_yellow": {
-                    "texture": "byteforgelabs_remote_link_dye_yellow",
+                    "texture": "byteforgelabs_wireless_link_dye_yellow",
                     "render_method": "opaque"
                 },
                 "dye_lime": {
-                    "texture": "byteforgelabs_remote_link_dye_lime",
+                    "texture": "byteforgelabs_wireless_link_dye_lime",
                     "render_method": "opaque"
                 },
                 "dye_pink": {
-                    "texture": "byteforgelabs_remote_link_dye_pink",
+                    "texture": "byteforgelabs_wireless_link_dye_pink",
                     "render_method": "opaque"
                 },
                 "dye_gray": {
-                    "texture": "byteforgelabs_remote_link_dye_gray",
+                    "texture": "byteforgelabs_wireless_link_dye_gray",
                     "render_method": "opaque"
                 },
                 "dye_light_gray": {
-                    "texture": "byteforgelabs_remote_link_dye_light_gray",
+                    "texture": "byteforgelabs_wireless_link_dye_light_gray",
                     "render_method": "opaque"
                 },
                 "dye_cyan": {
-                    "texture": "byteforgelabs_remote_link_dye_cyan",
+                    "texture": "byteforgelabs_wireless_link_dye_cyan",
                     "render_method": "opaque"
                 },
                 "dye_purple": {
-                    "texture": "byteforgelabs_remote_link_dye_purple",
+                    "texture": "byteforgelabs_wireless_link_dye_purple",
                     "render_method": "opaque"
                 },
                 "dye_blue": {
-                    "texture": "byteforgelabs_remote_link_dye_blue",
+                    "texture": "byteforgelabs_wireless_link_dye_blue",
                     "render_method": "opaque"
                 },
                 "dye_brown": {
-                    "texture": "byteforgelabs_remote_link_dye_brown",
+                    "texture": "byteforgelabs_wireless_link_dye_brown",
                     "render_method": "opaque"
                 },
                 "dye_green": {
-                    "texture": "byteforgelabs_remote_link_dye_green",
+                    "texture": "byteforgelabs_wireless_link_dye_green",
                     "render_method": "opaque"
                 },
                 "dye_red": {
-                    "texture": "byteforgelabs_remote_link_dye_red",
+                    "texture": "byteforgelabs_wireless_link_dye_red",
                     "render_method": "opaque"
                 },
                 "dye_black": {
-                    "texture": "byteforgelabs_remote_link_dye_black",
+                    "texture": "byteforgelabs_wireless_link_dye_black",
                     "render_method": "opaque"
                 }
             },
@@ -163,7 +163,7 @@
                 "interval_range": [1, 1],
                 "looping": true
             },
-            "byteforgelabs:remote_sender": {}
+            "byteforgelabs:wireless_transmitter": {}
         },
         "permutations": [
             {
@@ -207,71 +207,71 @@
                             "render_method": "opaque"
                         },
                         "up": {
-                            "texture": "byteforgelabs_remote_sender_top_on",
+                            "texture": "byteforgelabs_wireless_transmitter_top_on",
                             "render_method": "opaque"
                         },
                         "dye_white": {
-                            "texture": "byteforgelabs_remote_link_dye_white",
+                            "texture": "byteforgelabs_wireless_link_dye_white",
                             "render_method": "opaque"
                         },
                         "dye_orange": {
-                            "texture": "byteforgelabs_remote_link_dye_orange",
+                            "texture": "byteforgelabs_wireless_link_dye_orange",
                             "render_method": "opaque"
                         },
                         "dye_magenta": {
-                            "texture": "byteforgelabs_remote_link_dye_magenta",
+                            "texture": "byteforgelabs_wireless_link_dye_magenta",
                             "render_method": "opaque"
                         },
                         "dye_light_blue": {
-                            "texture": "byteforgelabs_remote_link_dye_light_blue",
+                            "texture": "byteforgelabs_wireless_link_dye_light_blue",
                             "render_method": "opaque"
                         },
                         "dye_yellow": {
-                            "texture": "byteforgelabs_remote_link_dye_yellow",
+                            "texture": "byteforgelabs_wireless_link_dye_yellow",
                             "render_method": "opaque"
                         },
                         "dye_lime": {
-                            "texture": "byteforgelabs_remote_link_dye_lime",
+                            "texture": "byteforgelabs_wireless_link_dye_lime",
                             "render_method": "opaque"
                         },
                         "dye_pink": {
-                            "texture": "byteforgelabs_remote_link_dye_pink",
+                            "texture": "byteforgelabs_wireless_link_dye_pink",
                             "render_method": "opaque"
                         },
                         "dye_gray": {
-                            "texture": "byteforgelabs_remote_link_dye_gray",
+                            "texture": "byteforgelabs_wireless_link_dye_gray",
                             "render_method": "opaque"
                         },
                         "dye_light_gray": {
-                            "texture": "byteforgelabs_remote_link_dye_light_gray",
+                            "texture": "byteforgelabs_wireless_link_dye_light_gray",
                             "render_method": "opaque"
                         },
                         "dye_cyan": {
-                            "texture": "byteforgelabs_remote_link_dye_cyan",
+                            "texture": "byteforgelabs_wireless_link_dye_cyan",
                             "render_method": "opaque"
                         },
                         "dye_purple": {
-                            "texture": "byteforgelabs_remote_link_dye_purple",
+                            "texture": "byteforgelabs_wireless_link_dye_purple",
                             "render_method": "opaque"
                         },
                         "dye_blue": {
-                            "texture": "byteforgelabs_remote_link_dye_blue",
+                            "texture": "byteforgelabs_wireless_link_dye_blue",
                             "render_method": "opaque"
                         },
                         "dye_brown": {
-                            "texture": "byteforgelabs_remote_link_dye_brown",
+                            "texture": "byteforgelabs_wireless_link_dye_brown",
                             "render_method": "opaque"
                         },
                         "dye_green": {
-                            "texture": "byteforgelabs_remote_link_dye_green",
+                            "texture": "byteforgelabs_wireless_link_dye_green",
                             "render_method": "opaque"
                         },
                         "dye_red": {
-                            "texture": "byteforgelabs_remote_link_dye_red",
+                            "texture": "byteforgelabs_wireless_link_dye_red",
                             "render_method": "opaque"
                         },
                         "dye_black": {
-                            "texture": "byteforgelabs_remote_link_dye_black",
+                            "texture": "byteforgelabs_wireless_link_dye_black",
                             "render_method": "opaque"
                         }
                     }

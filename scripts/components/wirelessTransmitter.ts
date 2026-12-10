@@ -1,17 +1,17 @@
 import { BlockComponentBlockBreakEvent, BlockComponentPlayerInteractEvent, BlockComponentTickEvent } from "@minecraft/server";
 import { RedstoneComponentUtils } from "../utils/redstoneComponentUtils";
-import { RemoteLinkUtils } from "../utils/remoteLinkUtils";
+import { WirelessLinkUtils } from "../utils/wirelessLinkUtils";
 
 /**
- * Remote Sender: reads the redstone signal at its back and broadcasts it on its channel (two dye colours).
- * Every Remote Receiver on the same channel within range outputs the strongest signal of those senders.
+ * Wireless Transmitter: reads the redstone signal at its back and broadcasts it on its channel (two dye colours).
+ * Every Wireless Receiver on the same channel within range outputs the strongest signal of those transmitters.
  *
  * The per-tick `onTick` only watches the input; the registry and the `powered` state (texture) are written only
  * when the input changes. Per-block data: block states (`powered`, `color_a`, `color_b`); the signal itself lives in
- * the channel registry of `RemoteLinkUtils`.
+ * the channel registry of `WirelessLinkUtils`.
  */
-export class RemoteSender {
-    public static readonly COMPONENT_ID = "byteforgelabs:remote_sender";
+export class WirelessTransmitter {
+    public static readonly COMPONENT_ID = "byteforgelabs:wireless_transmitter";
 
     public static onTick(event: BlockComponentTickEvent): void {
         const block = event.block;
@@ -21,17 +21,17 @@ export class RemoteSender {
         // Back neighbour not readable (e.g. in an unloaded chunk): keep everything as it is.
         if (input === undefined) return;
 
-        RemoteLinkUtils.setSenderStrength(block.dimension, block.location, RemoteLinkUtils.getChannel(block.permutation), input);
+        WirelessLinkUtils.setTransmitterStrength(block.dimension, block.location, WirelessLinkUtils.getChannel(block.permutation), input);
         if (powered !== input > 0) RedstoneComponentUtils.setStates(block, { [RedstoneComponentUtils.STATE_POWERED]: input > 0 });
     }
 
     public static onPlayerInteract(event: BlockComponentPlayerInteractEvent): void {
-        const before = RemoteLinkUtils.onInteract(event);
+        const before = WirelessLinkUtils.onInteract(event);
         // Channel changed: switch off on the old one; the next tick registers the signal on the new one.
-        if (before !== undefined) RemoteLinkUtils.setSenderStrength(event.dimension, event.block.location, before, 0);
+        if (before !== undefined) WirelessLinkUtils.setTransmitterStrength(event.dimension, event.block.location, before, 0);
     }
 
     public static onBreak(event: BlockComponentBlockBreakEvent): void {
-        RemoteLinkUtils.setSenderStrength(event.dimension, event.block.location, RemoteLinkUtils.getChannel(event.brokenBlockPermutation), 0);
+        WirelessLinkUtils.setTransmitterStrength(event.dimension, event.block.location, WirelessLinkUtils.getChannel(event.brokenBlockPermutation), 0);
     }
 }

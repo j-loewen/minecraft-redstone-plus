@@ -81,7 +81,7 @@ Entities span both packs: behavior file `entities/<id>.json`; resource-pack clie
 2. Find the game version they need: list the release candidates, e.g. `npm view @minecraft/server versions --json | grep "2.11.0-rc"`. The lowest game version in a tag like `2.11.0-rc.1.26.60-preview.25` is the first release that ships that API (here `1.26.60`). The `@minecraft/vanilla-data` `latest` version usually equals it too.
 3. `npm install @minecraft/server@latest @minecraft/server-ui@latest @minecraft/vanilla-data@latest @minecraft/math@latest`.
 4. Set the same versions in the `dependencies` of `behavior_pack/<pack-name>/manifest.json`, and that game version as `min_engine_version` in **both** manifests.
-5. Update the target version in `readme.md` (top of the file).
+5. Update the target version in `DEVELOPMENT.md` (top of the file and Prerequisites) and the minimum game version under Requirements in `readme.md`.
 6. Run `npm run build` and `npm run lint` and fix what they report.
 
 When also updating dev tooling, keep `typescript` within what typescript-eslint's peer range allows (`npm view @typescript-eslint/parser peerDependencies`); see the toolchain constraints in `AGENTS.md`.

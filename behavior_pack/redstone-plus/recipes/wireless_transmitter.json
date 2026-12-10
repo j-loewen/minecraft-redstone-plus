@@ -2,7 +2,7 @@
     "format_version": "1.20.10",
     "minecraft:recipe_shaped": {
         "description": {
-            "identifier": "byteforgelabs:remote_sender_recipe"
+            "identifier": "byteforgelabs:wireless_transmitter_recipe"
         },
         "tags": ["crafting_table"],
         "pattern": ["nAn", " X ", "n n"],
@@ -18,7 +18,7 @@
             }
         },
         "result": {
-            "item": "byteforgelabs:remote_sender",
+            "item": "byteforgelabs:wireless_transmitter",
             "count": 1
         },
         "unlock": [

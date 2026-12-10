@@ -1,7 +1,7 @@
 {
     "name": "redstone-plus",
     "version": "1.0.0",
-    "productName": "Redstone +",
+    "productName": "Redstone Plus",
     "description": "Adds new redstone components and tools.",
     "private": true,
     "devDependencies": {
