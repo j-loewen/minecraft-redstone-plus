@@ -1,18 +1,22 @@
 {
     "format_version": "1.20.10",
-    "minecraft:recipe_shapeless": {
+    "minecraft:recipe_shaped": {
         "description": {
             "identifier": "byteforgelabs:pulse_timer_recipe"
         },
         "tags": ["crafting_table"],
-        "ingredients": [
-            {
+        "pattern": ["nCn", " R ", "n n"],
+        "key": {
+            "n": {
+                "item": "minecraft:copper_nugget"
+            },
+            "R": {
                 "item": "minecraft:repeater"
             },
-            {
+            "C": {
                 "item": "minecraft:clock"
             }
-        ],
+        },
         "result": {
             "item": "byteforgelabs:pulse_timer",
             "count": 1
