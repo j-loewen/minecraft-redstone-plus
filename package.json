@@ -3,6 +3,7 @@
     "version": "1.0.0",
     "productName": "Redstone Plus",
     "description": "Adds new redstone components and tools.",
+    "license": "AGPL-3.0-only",
     "private": true,
     "devDependencies": {
         "@minecraft/core-build-tasks": "^5.7.1",

@@ -80,3 +80,11 @@ It works on new and existing worlds.
 ## Support and source code
 
 Report bugs and suggest features on [GitHub](https://github.com/j-loewen/minecraft-redstone-plus/issues). Developer documentation is in `DEVELOPMENT.md` in the repository.
+
+## License
+
+Copyright © 2026 Johann Loewen
+
+Redstone Plus is licensed under the [GNU Affero General Public License v3.0](https://github.com/j-loewen/minecraft-redstone-plus/blob/main/LICENSE). You may share and modify it, but if you share a modified version, or run one on a server that players join, you must make its source code available under the same license.
+
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
