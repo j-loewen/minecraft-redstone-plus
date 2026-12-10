@@ -6,14 +6,18 @@ It targets Minecraft Bedrock **1.26.70** or newer (`@minecraft/server` 2.12.0, `
 
 ## Components
 
-| Block | What it does | Recipe (shapeless) |
+| Block | What it does | Recipe |
 |---|---|---|
-| **Pulse Timer** | While powered from the back, sends a 0.1 s pulse at the input's strength out of the front, immediately and then every interval. | Repeater + Clock |
-| **Pulse Extender** | Passes the input through and keeps the output on for a set time after the input ends; every new pulse restarts the extension. | Repeater + Redstone Torch |
-| **Pulse Delayer** | Replays the input (strength and duration) after a set delay. | Repeater + Repeater |
-| **Chunk Loader** | Full block: while it receives a redstone signal on any side, it keeps a square of chunks (1×1 up to 15×15) loaded. | Redstone Lamp + Eye of Ender |
+| **Pulse Timer** | While powered from the back, sends a 0.1 s pulse at the input's strength out of the front, immediately and then every interval. | Copper nugget in each corner, Clock on top, Repeater in the centre |
+| **Pulse Extender** | Passes the input through and keeps the output on for a set time after the input ends; every new pulse restarts the extension. | Copper nugget in each corner, Redstone Torch on top, Repeater in the centre |
+| **Pulse Delayer** | Replays the input (strength and duration) after a set delay. | Copper nugget in each corner, Repeater on top, Repeater in the centre |
+| **Chunk Loader** | Full block: while it receives a redstone signal on any side, it keeps a square of chunks (1×1 up to 15×15) loaded. | Redstone Lamp + Eye of Ender (shapeless) |
+| **Remote Sender** | Sends the signal at its back (strength and duration) to every Remote Receiver on the same channel within 256 blocks in the same dimension. | Copper nugget in each corner, Amethyst Shard on top, Redstone Torch in the centre |
+| **Remote Receiver** | Outputs from its front the strongest signal of the Remote Senders on its channel, one game tick later. | Copper nugget in each corner, Amethyst Shard on top, Redstone Dust in the centre |
 
 Use (right-click) a block to open its settings. The three pulse components use minutes, seconds and redstone ticks (up to 9 m 59.9 s). Timers pause while their area is unloaded and keep their state across world reloads.
+
+Remote Senders and Receivers have two colour slots on top; together they set the channel (16 × 16 = 256 channels). Use a dye on the left or right slot (seen from behind the block) to change it; use the block with an empty hand to see its channel. The dye is not used up. A sender in an unloaded area keeps sending its last signal.
 
 ## Prerequisites
 
@@ -65,8 +69,8 @@ TypeScript is installed locally with the other dependencies; a global install is
 ```text
 scripts/                  TypeScript source
     main.ts               entry point: registers the block components and subscribes to world events
-    components/           one class per custom block (PulseTimer, PulseExtender, PulseDelayer, ChunkLoader)
-    utils/                helper classes (blocks, containers, entities, forms, items, players, text, vectors, redstone components)
+    components/           one class per custom block (PulseTimer, PulseExtender, PulseDelayer, ChunkLoader, RemoteSender, RemoteReceiver)
+    utils/                helper classes (blocks, containers, entities, forms, items, players, text, vectors, redstone components, remote link channels)
 behavior_pack/redstone-plus/   manifest, blocks, recipes
 resource_pack/redstone-plus/   manifest, textures, models, language files
 dist/                     build output (not committed)

@@ -1,0 +1,469 @@
+{
+    "format_version": "1.26.60",
+    "minecraft:block": {
+        "description": {
+            "identifier": "byteforgelabs:remote_receiver",
+            "menu_category": {
+                "category": "items"
+            },
+            "states": {
+                "byteforgelabs:output": {
+                    "values": {
+                        "min": 0,
+                        "max": 15
+                    }
+                },
+                "byteforgelabs:color_a": {
+                    "values": {
+                        "min": 0,
+                        "max": 15
+                    }
+                },
+                "byteforgelabs:color_b": {
+                    "values": {
+                        "min": 0,
+                        "max": 15
+                    }
+                }
+            },
+            "traits": {
+                "minecraft:placement_direction": {
+                    "enabled_states": ["minecraft:cardinal_direction"]
+                }
+            }
+        },
+        "components": {
+            "minecraft:geometry": {
+                "identifier": "geometry.byteforgelabs.remote_link",
+                "bone_visibility": {
+                    "a_white": "q.block_state('byteforgelabs:color_a') == 0",
+                    "a_orange": "q.block_state('byteforgelabs:color_a') == 1",
+                    "a_magenta": "q.block_state('byteforgelabs:color_a') == 2",
+                    "a_light_blue": "q.block_state('byteforgelabs:color_a') == 3",
+                    "a_yellow": "q.block_state('byteforgelabs:color_a') == 4",
+                    "a_lime": "q.block_state('byteforgelabs:color_a') == 5",
+                    "a_pink": "q.block_state('byteforgelabs:color_a') == 6",
+                    "a_gray": "q.block_state('byteforgelabs:color_a') == 7",
+                    "a_light_gray": "q.block_state('byteforgelabs:color_a') == 8",
+                    "a_cyan": "q.block_state('byteforgelabs:color_a') == 9",
+                    "a_purple": "q.block_state('byteforgelabs:color_a') == 10",
+                    "a_blue": "q.block_state('byteforgelabs:color_a') == 11",
+                    "a_brown": "q.block_state('byteforgelabs:color_a') == 12",
+                    "a_green": "q.block_state('byteforgelabs:color_a') == 13",
+                    "a_red": "q.block_state('byteforgelabs:color_a') == 14",
+                    "a_black": "q.block_state('byteforgelabs:color_a') == 15",
+                    "b_white": "q.block_state('byteforgelabs:color_b') == 0",
+                    "b_orange": "q.block_state('byteforgelabs:color_b') == 1",
+                    "b_magenta": "q.block_state('byteforgelabs:color_b') == 2",
+                    "b_light_blue": "q.block_state('byteforgelabs:color_b') == 3",
+                    "b_yellow": "q.block_state('byteforgelabs:color_b') == 4",
+                    "b_lime": "q.block_state('byteforgelabs:color_b') == 5",
+                    "b_pink": "q.block_state('byteforgelabs:color_b') == 6",
+                    "b_gray": "q.block_state('byteforgelabs:color_b') == 7",
+                    "b_light_gray": "q.block_state('byteforgelabs:color_b') == 8",
+                    "b_cyan": "q.block_state('byteforgelabs:color_b') == 9",
+                    "b_purple": "q.block_state('byteforgelabs:color_b') == 10",
+                    "b_blue": "q.block_state('byteforgelabs:color_b') == 11",
+                    "b_brown": "q.block_state('byteforgelabs:color_b') == 12",
+                    "b_green": "q.block_state('byteforgelabs:color_b') == 13",
+                    "b_red": "q.block_state('byteforgelabs:color_b') == 14",
+                    "b_black": "q.block_state('byteforgelabs:color_b') == 15"
+                }
+            },
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "byteforgelabs_pulse_timer_side",
+                    "render_method": "opaque"
+                },
+                "up": {
+                    "texture": "byteforgelabs_remote_receiver_top",
+                    "render_method": "opaque"
+                },
+                "dye_white": {
+                    "texture": "byteforgelabs_remote_link_dye_white",
+                    "render_method": "opaque"
+                },
+                "dye_orange": {
+                    "texture": "byteforgelabs_remote_link_dye_orange",
+                    "render_method": "opaque"
+                },
+                "dye_magenta": {
+                    "texture": "byteforgelabs_remote_link_dye_magenta",
+                    "render_method": "opaque"
+                },
+                "dye_light_blue": {
+                    "texture": "byteforgelabs_remote_link_dye_light_blue",
+                    "render_method": "opaque"
+                },
+                "dye_yellow": {
+                    "texture": "byteforgelabs_remote_link_dye_yellow",
+                    "render_method": "opaque"
+                },
+                "dye_lime": {
+                    "texture": "byteforgelabs_remote_link_dye_lime",
+                    "render_method": "opaque"
+                },
+                "dye_pink": {
+                    "texture": "byteforgelabs_remote_link_dye_pink",
+                    "render_method": "opaque"
+                },
+                "dye_gray": {
+                    "texture": "byteforgelabs_remote_link_dye_gray",
+                    "render_method": "opaque"
+                },
+                "dye_light_gray": {
+                    "texture": "byteforgelabs_remote_link_dye_light_gray",
+                    "render_method": "opaque"
+                },
+                "dye_cyan": {
+                    "texture": "byteforgelabs_remote_link_dye_cyan",
+                    "render_method": "opaque"
+                },
+                "dye_purple": {
+                    "texture": "byteforgelabs_remote_link_dye_purple",
+                    "render_method": "opaque"
+                },
+                "dye_blue": {
+                    "texture": "byteforgelabs_remote_link_dye_blue",
+                    "render_method": "opaque"
+                },
+                "dye_brown": {
+                    "texture": "byteforgelabs_remote_link_dye_brown",
+                    "render_method": "opaque"
+                },
+                "dye_green": {
+                    "texture": "byteforgelabs_remote_link_dye_green",
+                    "render_method": "opaque"
+                },
+                "dye_red": {
+                    "texture": "byteforgelabs_remote_link_dye_red",
+                    "render_method": "opaque"
+                },
+                "dye_black": {
+                    "texture": "byteforgelabs_remote_link_dye_black",
+                    "render_method": "opaque"
+                }
+            },
+            "minecraft:collision_box": [
+                {
+                    "origin": [-8, 0, -8],
+                    "size": [16, 2, 16]
+                }
+            ],
+            "minecraft:selection_box": {
+                "origin": [-8, 0, -8],
+                "size": [16, 2, 16]
+            },
+            "minecraft:light_dampening": 0,
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 0
+            },
+            "minecraft:movable": {
+                "movement_type": "popped"
+            },
+            "minecraft:redstone_conductivity": {
+                "redstone_conductor": false
+            },
+            "minecraft:tick": {
+                "interval_range": [1, 1],
+                "looping": true
+            },
+            "minecraft:redstone_producer": {
+                "power": 0,
+                "connected_faces": ["north"],
+                "strongly_powered_face": "north",
+                "transform_relative": true
+            },
+            "byteforgelabs:remote_receiver": {}
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 0, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 90, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 180, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+                "components": {
+                    "minecraft:transformation": {
+                        "rotation": [0, 270, 0]
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') > 0",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "byteforgelabs_pulse_timer_side",
+                            "render_method": "opaque"
+                        },
+                        "up": {
+                            "texture": "byteforgelabs_remote_receiver_top_on",
+                            "render_method": "opaque"
+                        },
+                        "dye_white": {
+                            "texture": "byteforgelabs_remote_link_dye_white",
+                            "render_method": "opaque"
+                        },
+                        "dye_orange": {
+                            "texture": "byteforgelabs_remote_link_dye_orange",
+                            "render_method": "opaque"
+                        },
+                        "dye_magenta": {
+                            "texture": "byteforgelabs_remote_link_dye_magenta",
+                            "render_method": "opaque"
+                        },
+                        "dye_light_blue": {
+                            "texture": "byteforgelabs_remote_link_dye_light_blue",
+                            "render_method": "opaque"
+                        },
+                        "dye_yellow": {
+                            "texture": "byteforgelabs_remote_link_dye_yellow",
+                            "render_method": "opaque"
+                        },
+                        "dye_lime": {
+                            "texture": "byteforgelabs_remote_link_dye_lime",
+                            "render_method": "opaque"
+                        },
+                        "dye_pink": {
+                            "texture": "byteforgelabs_remote_link_dye_pink",
+                            "render_method": "opaque"
+                        },
+                        "dye_gray": {
+                            "texture": "byteforgelabs_remote_link_dye_gray",
+                            "render_method": "opaque"
+                        },
+                        "dye_light_gray": {
+                            "texture": "byteforgelabs_remote_link_dye_light_gray",
+                            "render_method": "opaque"
+                        },
+                        "dye_cyan": {
+                            "texture": "byteforgelabs_remote_link_dye_cyan",
+                            "render_method": "opaque"
+                        },
+                        "dye_purple": {
+                            "texture": "byteforgelabs_remote_link_dye_purple",
+                            "render_method": "opaque"
+                        },
+                        "dye_blue": {
+                            "texture": "byteforgelabs_remote_link_dye_blue",
+                            "render_method": "opaque"
+                        },
+                        "dye_brown": {
+                            "texture": "byteforgelabs_remote_link_dye_brown",
+                            "render_method": "opaque"
+                        },
+                        "dye_green": {
+                            "texture": "byteforgelabs_remote_link_dye_green",
+                            "render_method": "opaque"
+                        },
+                        "dye_red": {
+                            "texture": "byteforgelabs_remote_link_dye_red",
+                            "render_method": "opaque"
+                        },
+                        "dye_black": {
+                            "texture": "byteforgelabs_remote_link_dye_black",
+                            "render_method": "opaque"
+                        }
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 0",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 0,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 1",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 1,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 2",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 2,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 3",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 3,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 4",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 4,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 5",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 5,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 6",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 6,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 7",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 7,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 8",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 8,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 9",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 9,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 10",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 10,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 11",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 11,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 12",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 12,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 13",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 13,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 14",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 14,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            },
+            {
+                "condition": "q.block_state('byteforgelabs:output') == 15",
+                "components": {
+                    "minecraft:redstone_producer": {
+                        "power": 15,
+                        "connected_faces": ["north"],
+                        "strongly_powered_face": "north",
+                        "transform_relative": true
+                    }
+                }
+            }
+        ]
+    }
+}

@@ -48,6 +48,66 @@
         },
         "byteforgelabs_chunk_loader_on": {
             "textures": "textures/blocks/chunk_loader_on"
+        },
+        "byteforgelabs_remote_sender_top": {
+            "textures": "textures/blocks/remote_sender_top"
+        },
+        "byteforgelabs_remote_sender_top_on": {
+            "textures": "textures/blocks/remote_sender_top_on"
+        },
+        "byteforgelabs_remote_receiver_top": {
+            "textures": "textures/blocks/remote_receiver_top"
+        },
+        "byteforgelabs_remote_receiver_top_on": {
+            "textures": "textures/blocks/remote_receiver_top_on"
+        },
+        "byteforgelabs_remote_link_dye_white": {
+            "textures": "textures/blocks/remote_link_dye_white"
+        },
+        "byteforgelabs_remote_link_dye_orange": {
+            "textures": "textures/blocks/remote_link_dye_orange"
+        },
+        "byteforgelabs_remote_link_dye_magenta": {
+            "textures": "textures/blocks/remote_link_dye_magenta"
+        },
+        "byteforgelabs_remote_link_dye_light_blue": {
+            "textures": "textures/blocks/remote_link_dye_light_blue"
+        },
+        "byteforgelabs_remote_link_dye_yellow": {
+            "textures": "textures/blocks/remote_link_dye_yellow"
+        },
+        "byteforgelabs_remote_link_dye_lime": {
+            "textures": "textures/blocks/remote_link_dye_lime"
+        },
+        "byteforgelabs_remote_link_dye_pink": {
+            "textures": "textures/blocks/remote_link_dye_pink"
+        },
+        "byteforgelabs_remote_link_dye_gray": {
+            "textures": "textures/blocks/remote_link_dye_gray"
+        },
+        "byteforgelabs_remote_link_dye_light_gray": {
+            "textures": "textures/blocks/remote_link_dye_light_gray"
+        },
+        "byteforgelabs_remote_link_dye_cyan": {
+            "textures": "textures/blocks/remote_link_dye_cyan"
+        },
+        "byteforgelabs_remote_link_dye_purple": {
+            "textures": "textures/blocks/remote_link_dye_purple"
+        },
+        "byteforgelabs_remote_link_dye_blue": {
+            "textures": "textures/blocks/remote_link_dye_blue"
+        },
+        "byteforgelabs_remote_link_dye_brown": {
+            "textures": "textures/blocks/remote_link_dye_brown"
+        },
+        "byteforgelabs_remote_link_dye_green": {
+            "textures": "textures/blocks/remote_link_dye_green"
+        },
+        "byteforgelabs_remote_link_dye_red": {
+            "textures": "textures/blocks/remote_link_dye_red"
+        },
+        "byteforgelabs_remote_link_dye_black": {
+            "textures": "textures/blocks/remote_link_dye_black"
         }
     }
 }

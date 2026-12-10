@@ -1,0 +1,30 @@
+{
+    "format_version": "1.20.10",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "byteforgelabs:remote_sender_recipe"
+        },
+        "tags": ["crafting_table"],
+        "pattern": ["nAn", " X ", "n n"],
+        "key": {
+            "n": {
+                "item": "minecraft:copper_nugget"
+            },
+            "A": {
+                "item": "minecraft:amethyst_shard"
+            },
+            "X": {
+                "item": "minecraft:redstone_torch"
+            }
+        },
+        "result": {
+            "item": "byteforgelabs:remote_sender",
+            "count": 1
+        },
+        "unlock": [
+            {
+                "item": "minecraft:amethyst_shard"
+            }
+        ]
+    }
+}

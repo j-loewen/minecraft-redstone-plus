@@ -1,0 +1,1237 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:geometry": [
+        {
+            "description": {
+                "identifier": "geometry.byteforgelabs.remote_link",
+                "texture_width": 16,
+                "texture_height": 16,
+                "visible_bounds_width": 2,
+                "visible_bounds_height": 1,
+                "visible_bounds_offset": [0, 0.5, 0]
+            },
+            "bones": [
+                {
+                    "name": "base",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-8, 0, -8],
+                            "size": [16, 2, 16],
+                            "uv": {
+                                "north": {
+                                    "uv": [0, 14],
+                                    "uv_size": [16, 2]
+                                },
+                                "east": {
+                                    "uv": [0, 14],
+                                    "uv_size": [16, 2]
+                                },
+                                "south": {
+                                    "uv": [0, 14],
+                                    "uv_size": [16, 2]
+                                },
+                                "west": {
+                                    "uv": [0, 14],
+                                    "uv_size": [16, 2]
+                                },
+                                "up": {
+                                    "uv": [16, 16],
+                                    "uv_size": [-16, -16]
+                                },
+                                "down": {
+                                    "uv": [16, 16],
+                                    "uv_size": [-16, -16]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_white",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_white"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_white"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_white"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_white"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_white"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_orange",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_orange"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_orange"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_orange"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_orange"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_orange"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_magenta",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_magenta"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_magenta"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_magenta"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_magenta"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_magenta"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_light_blue",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_blue"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_blue"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_blue"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_blue"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_light_blue"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_yellow",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_yellow"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_yellow"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_yellow"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_yellow"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_yellow"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_lime",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_lime"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_lime"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_lime"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_lime"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_lime"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_pink",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_pink"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_pink"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_pink"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_pink"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_pink"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_gray",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_gray"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_gray"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_gray"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_gray"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_gray"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_light_gray",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_gray"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_gray"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_gray"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_gray"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_light_gray"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_cyan",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_cyan"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_cyan"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_cyan"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_cyan"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_cyan"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_purple",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_purple"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_purple"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_purple"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_purple"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_purple"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_blue",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_blue"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_blue"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_blue"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_blue"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_blue"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_brown",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_brown"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_brown"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_brown"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_brown"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_brown"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_green",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_green"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_green"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_green"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_green"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_green"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_red",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_red"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_red"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_red"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_red"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_red"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "a_black",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [1, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_black"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_black"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_black"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_black"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_black"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_white",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_white"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_white"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_white"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_white"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_white"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_orange",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_orange"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_orange"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_orange"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_orange"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_orange"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_magenta",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_magenta"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_magenta"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_magenta"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_magenta"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_magenta"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_light_blue",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_blue"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_blue"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_blue"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_blue"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_light_blue"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_yellow",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_yellow"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_yellow"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_yellow"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_yellow"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_yellow"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_lime",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_lime"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_lime"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_lime"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_lime"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_lime"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_pink",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_pink"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_pink"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_pink"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_pink"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_pink"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_gray",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_gray"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_gray"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_gray"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_gray"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_gray"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_light_gray",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_gray"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_gray"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_gray"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_light_gray"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_light_gray"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_cyan",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_cyan"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_cyan"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_cyan"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_cyan"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_cyan"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_purple",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_purple"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_purple"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_purple"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_purple"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_purple"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_blue",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_blue"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_blue"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_blue"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_blue"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_blue"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_brown",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_brown"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_brown"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_brown"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_brown"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_brown"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_green",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_green"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_green"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_green"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_green"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_green"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_red",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_red"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_red"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_red"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_red"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_red"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "b_black",
+                    "pivot": [0, 0, 0],
+                    "cubes": [
+                        {
+                            "origin": [-5, 2, 1],
+                            "size": [4, 1, 4],
+                            "uv": {
+                                "north": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_black"
+                                },
+                                "east": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_black"
+                                },
+                                "south": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_black"
+                                },
+                                "west": {
+                                    "uv": [4, 0],
+                                    "uv_size": [4, 1],
+                                    "material_instance": "dye_black"
+                                },
+                                "up": {
+                                    "uv": [0, 0],
+                                    "uv_size": [4, 4],
+                                    "material_instance": "dye_black"
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
