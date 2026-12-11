@@ -60,7 +60,7 @@ TypeScript is installed locally with the other dependencies; a global install is
 ```text
 scripts/                  TypeScript source
     main.ts               entry point: registers the block components and subscribes to world events
-    components/           one class per custom block (PulseTimer, PulseExtender, PulseDelayer, ChunkLoader, WirelessTransmitter, WirelessReceiver)
+    components/           one class per custom block (PulseTimer, PulseExtender, SignalDelayer, SignalRegulator, SignalInverter, ChunkLoader, WirelessTransmitter, WirelessReceiver)
     utils/                helper classes (blocks, containers, entities, forms, items, players, text, vectors, redstone components, wireless link channels)
 behavior_pack/redstone-plus/   manifest, blocks, recipes
 resource_pack/redstone-plus/   manifest, textures, models, language files

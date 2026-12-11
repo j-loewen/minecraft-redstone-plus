@@ -2,25 +2,25 @@
     "format_version": "1.20.10",
     "minecraft:recipe_shaped": {
         "description": {
-            "identifier": "byteforgelabs:pulse_delayer_recipe"
+            "identifier": "byteforgelabs:signal_inverter_recipe"
         },
         "tags": ["crafting_table"],
-        "pattern": ["nRn", " R ", "n n"],
+        "pattern": ["nTn", " T ", "n n"],
         "key": {
             "n": {
                 "item": "minecraft:copper_nugget"
             },
-            "R": {
-                "item": "minecraft:repeater"
+            "T": {
+                "item": "minecraft:redstone_torch"
             }
         },
         "result": {
-            "item": "byteforgelabs:pulse_delayer",
+            "item": "byteforgelabs:signal_inverter",
             "count": 1
         },
         "unlock": [
             {
-                "item": "minecraft:repeater"
+                "item": "minecraft:redstone_torch"
             }
         ]
     }

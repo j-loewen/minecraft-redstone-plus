@@ -1,6 +1,6 @@
 # Redstone Plus
 
-**New redstone components for Minecraft Bedrock Edition: adjustable timers, pulse extenders and delays, a wireless redstone link, and a chunk loader.**
+**New redstone components for Minecraft Bedrock Edition: adjustable timers, pulse extenders and delays, a signal regulator and inverter, a wireless redstone link, and a chunk loader.**
 
 Every block is crafted in survival from vanilla items and is set up in an in-game menu. You don't need commands or experimental toggles.
 
@@ -14,9 +14,17 @@ A clock you can set. While it is powered from the back, it sends a short pulse (
 
 Passes its input straight through, then keeps the output on for the time you set after the input stops. Each new pulse starts the extension over, so a quick button press becomes a long signal.
 
-### Pulse Delayer
+### Signal Delayer
 
 Plays the input signal back after a set delay, at the same strength and for the same length. Unlike a chain of repeaters, a single block can delay a signal by up to almost 10 minutes.
+
+### Signal Regulator
+
+Outputs a signal strength you choose, from 1 to 15, out of its front while it gets a signal from the back. The strength of the input doesn't matter: a weak signal at the end of a long line of dust and a full-strength lever both give the set strength. With no input, it outputs nothing.
+
+### Signal Inverter
+
+Turns a signal around: it outputs full strength (15) out of its front while there is no signal at its back, and nothing while there is. Unlike a redstone torch it is a thin, directional slab, so it only reads its back and only powers what is in front of it.
 
 ### Wireless Transmitter and Wireless Receiver
 
@@ -36,26 +44,30 @@ The menu shows how many chunks are already loaded and the world's maximum. A Chu
 
 Use a block (right-click on PC) to open its menu.
 
-- The **Pulse Timer**, **Pulse Extender** and **Pulse Delayer** take a time in minutes, seconds and redstone ticks (0.1 s), up to 9 min 59.9 s.
+- The **Pulse Timer**, **Pulse Extender** and **Signal Delayer** take a time in minutes, seconds and redstone ticks (0.1 s), up to 9 min 59.9 s.
+- The **Signal Regulator** takes the output strength, from 1 to 15 (15 when placed).
+- The **Signal Inverter** has no settings.
 - The **Chunk Loader** takes the size of the area to keep loaded.
 
 The blocks remember their settings and state when you leave and reload the world.
 
 ## Crafting
 
-All recipes use a crafting table. The four pulse and wireless blocks share a frame: a copper nugget in each corner, plus one item on top and one in the centre.
+All recipes use a crafting table. The pulse, signal and wireless blocks share a frame: a copper nugget in each corner, plus one item on top and one in the centre.
 
 | Block | Top | Centre |
 |---|---|---|
 | Pulse Timer | Clock | Redstone Repeater |
 | Pulse Extender | Redstone Torch | Redstone Repeater |
-| Pulse Delayer | Redstone Repeater | Redstone Repeater |
+| Signal Delayer | Redstone Repeater | Redstone Repeater |
+| Signal Regulator | Redstone Comparator | Redstone Repeater |
+| Signal Inverter | Redstone Torch | Redstone Torch |
 | Wireless Transmitter | Amethyst Shard | Redstone Torch |
 | Wireless Receiver | Amethyst Shard | Redstone Dust |
 
 **Chunk Loader:** Eye of Ender in the centre, a Diamond on each side (top, bottom, left and right), and Deepslate or Cobbled Deepslate in each corner (all four corners the same kind).
 
-The recipes appear in the recipe book once you have a Redstone Repeater (pulse blocks), an Amethyst Shard (wireless blocks) or an Eye of Ender (Chunk Loader).
+The recipes appear in the recipe book once you have a Redstone Repeater (pulse blocks, Signal Delayer and Signal Regulator), a Redstone Torch (Signal Inverter), an Amethyst Shard (wireless blocks) or an Eye of Ender (Chunk Loader).
 
 ## Installation
 
@@ -72,7 +84,7 @@ It works on new and existing worlds.
 
 ## Good to know
 
-- The Pulse Timer, Pulse Extender and Pulse Delayer pause while their chunk is unloaded and continue where they stopped.
+- The Pulse Timer, Pulse Extender and Signal Delayer pause while their chunk is unloaded and continue where they stopped.
 - A Wireless Transmitter in an unloaded chunk keeps sending its last signal.
 - Wireless links work only within the same dimension.
 - The Chunk Loader uses the game's ticking areas, so the world's ticking-area limit applies.

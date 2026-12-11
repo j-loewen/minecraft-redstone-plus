@@ -17,9 +17,11 @@ import {
     world
 } from "@minecraft/server";
 import { ChunkLoader } from "./components/chunkLoader";
-import { PulseDelayer } from "./components/pulseDelayer";
 import { PulseExtender } from "./components/pulseExtender";
 import { PulseTimer } from "./components/pulseTimer";
+import { SignalDelayer } from "./components/signalDelayer";
+import { SignalInverter } from "./components/signalInverter";
+import { SignalRegulator } from "./components/signalRegulator";
 import { WirelessReceiver } from "./components/wirelessReceiver";
 import { WirelessTransmitter } from "./components/wirelessTransmitter";
 import { WirelessLinkUtils } from "./utils/wirelessLinkUtils";
@@ -39,11 +41,19 @@ system.beforeEvents.startup.subscribe((event: StartupEvent) => {
         onPlayerInteract: (e: BlockComponentPlayerInteractEvent) => PulseExtender.onPlayerInteract(e),
         onBreak: (e: BlockComponentBlockBreakEvent) => PulseExtender.onBreak(e)
     });
-    event.blockComponentRegistry.registerCustomComponent(PulseDelayer.COMPONENT_ID, {
-        onTick: (e: BlockComponentTickEvent) => PulseDelayer.onTick(e),
-        onNamedTick: (e: BlockComponentNamedTickEvent) => PulseDelayer.onNamedTick(e),
-        onPlayerInteract: (e: BlockComponentPlayerInteractEvent) => PulseDelayer.onPlayerInteract(e),
-        onBreak: (e: BlockComponentBlockBreakEvent) => PulseDelayer.onBreak(e)
+    event.blockComponentRegistry.registerCustomComponent(SignalDelayer.COMPONENT_ID, {
+        onTick: (e: BlockComponentTickEvent) => SignalDelayer.onTick(e),
+        onNamedTick: (e: BlockComponentNamedTickEvent) => SignalDelayer.onNamedTick(e),
+        onPlayerInteract: (e: BlockComponentPlayerInteractEvent) => SignalDelayer.onPlayerInteract(e),
+        onBreak: (e: BlockComponentBlockBreakEvent) => SignalDelayer.onBreak(e)
+    });
+    event.blockComponentRegistry.registerCustomComponent(SignalRegulator.COMPONENT_ID, {
+        onTick: (e: BlockComponentTickEvent) => SignalRegulator.onTick(e),
+        onPlayerInteract: (e: BlockComponentPlayerInteractEvent) => SignalRegulator.onPlayerInteract(e),
+        onBreak: (e: BlockComponentBlockBreakEvent) => SignalRegulator.onBreak(e)
+    });
+    event.blockComponentRegistry.registerCustomComponent(SignalInverter.COMPONENT_ID, {
+        onTick: (e: BlockComponentTickEvent) => SignalInverter.onTick(e)
     });
     event.blockComponentRegistry.registerCustomComponent(ChunkLoader.COMPONENT_ID, {
         onRedstoneUpdate: (e: BlockComponentRedstoneUpdateEvent) => ChunkLoader.onRedstoneUpdate(e),

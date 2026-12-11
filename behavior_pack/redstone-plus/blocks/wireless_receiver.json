@@ -72,7 +72,7 @@
             },
             "minecraft:material_instances": {
                 "*": {
-                    "texture": "byteforgelabs_pulse_timer_side",
+                    "texture": "byteforgelabs_component_slab_side",
                     "render_method": "opaque"
                 },
                 "up": {
@@ -214,7 +214,7 @@
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "byteforgelabs_pulse_timer_side",
+                            "texture": "byteforgelabs_component_slab_side",
                             "render_method": "opaque"
                         },
                         "up": {

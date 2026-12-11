@@ -16,8 +16,8 @@
         "byteforgelabs_pulse_timer_top_on": {
             "textures": "textures/blocks/pulse_timer_top_on"
         },
-        "byteforgelabs_pulse_timer_side": {
-            "textures": "textures/blocks/pulse_timer_side"
+        "byteforgelabs_component_slab_side": {
+            "textures": "textures/blocks/component_slab_side"
         },
         "byteforgelabs_pulse_extender_top": {
             "textures": "textures/blocks/pulse_extender_top"
@@ -31,17 +31,41 @@
         "byteforgelabs_pulse_extender_top_on": {
             "textures": "textures/blocks/pulse_extender_top_on"
         },
-        "byteforgelabs_pulse_delayer_top": {
-            "textures": "textures/blocks/pulse_delayer_top"
+        "byteforgelabs_signal_delayer_top": {
+            "textures": "textures/blocks/signal_delayer_top"
         },
-        "byteforgelabs_pulse_delayer_top_in": {
-            "textures": "textures/blocks/pulse_delayer_top_in"
+        "byteforgelabs_signal_delayer_top_in": {
+            "textures": "textures/blocks/signal_delayer_top_in"
         },
-        "byteforgelabs_pulse_delayer_top_out": {
-            "textures": "textures/blocks/pulse_delayer_top_out"
+        "byteforgelabs_signal_delayer_top_out": {
+            "textures": "textures/blocks/signal_delayer_top_out"
         },
-        "byteforgelabs_pulse_delayer_top_on": {
-            "textures": "textures/blocks/pulse_delayer_top_on"
+        "byteforgelabs_signal_delayer_top_on": {
+            "textures": "textures/blocks/signal_delayer_top_on"
+        },
+        "byteforgelabs_signal_regulator_top": {
+            "textures": "textures/blocks/signal_regulator_top"
+        },
+        "byteforgelabs_signal_regulator_top_in": {
+            "textures": "textures/blocks/signal_regulator_top_in"
+        },
+        "byteforgelabs_signal_regulator_top_out": {
+            "textures": "textures/blocks/signal_regulator_top_out"
+        },
+        "byteforgelabs_signal_regulator_top_on": {
+            "textures": "textures/blocks/signal_regulator_top_on"
+        },
+        "byteforgelabs_signal_inverter_top": {
+            "textures": "textures/blocks/signal_inverter_top"
+        },
+        "byteforgelabs_signal_inverter_top_in": {
+            "textures": "textures/blocks/signal_inverter_top_in"
+        },
+        "byteforgelabs_signal_inverter_top_out": {
+            "textures": "textures/blocks/signal_inverter_top_out"
+        },
+        "byteforgelabs_signal_inverter_top_on": {
+            "textures": "textures/blocks/signal_inverter_top_on"
         },
         "byteforgelabs_chunk_loader": {
             "textures": "textures/blocks/chunk_loader"

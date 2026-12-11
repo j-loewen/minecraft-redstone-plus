@@ -2,7 +2,7 @@
     "format_version": "1.26.60",
     "minecraft:block": {
         "description": {
-            "identifier": "byteforgelabs:pulse_delayer",
+            "identifier": "byteforgelabs:signal_inverter",
             "menu_category": {
                 "category": "items"
             },
@@ -22,14 +22,14 @@
             }
         },
         "components": {
-            "minecraft:geometry": "geometry.byteforgelabs.pulse_timer",
+            "minecraft:geometry": "geometry.byteforgelabs.component_slab",
             "minecraft:material_instances": {
                 "*": {
-                    "texture": "byteforgelabs_pulse_timer_side",
+                    "texture": "byteforgelabs_component_slab_side",
                     "render_method": "opaque"
                 },
                 "up": {
-                    "texture": "byteforgelabs_pulse_delayer_top",
+                    "texture": "byteforgelabs_signal_inverter_top",
                     "render_method": "opaque"
                 }
             },
@@ -63,7 +63,7 @@
                 "strongly_powered_face": "north",
                 "transform_relative": true
             },
-            "byteforgelabs:pulse_delayer": {}
+            "byteforgelabs:signal_inverter": {}
         },
         "permutations": [
             {
@@ -103,11 +103,11 @@
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "byteforgelabs_pulse_timer_side",
+                            "texture": "byteforgelabs_component_slab_side",
                             "render_method": "opaque"
                         },
                         "up": {
-                            "texture": "byteforgelabs_pulse_delayer_top_in",
+                            "texture": "byteforgelabs_signal_inverter_top_in",
                             "render_method": "opaque"
                         }
                     }
@@ -118,11 +118,11 @@
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "byteforgelabs_pulse_timer_side",
+                            "texture": "byteforgelabs_component_slab_side",
                             "render_method": "opaque"
                         },
                         "up": {
-                            "texture": "byteforgelabs_pulse_delayer_top_out",
+                            "texture": "byteforgelabs_signal_inverter_top_out",
                             "render_method": "opaque"
                         }
                     }
@@ -133,11 +133,11 @@
                 "components": {
                     "minecraft:material_instances": {
                         "*": {
-                            "texture": "byteforgelabs_pulse_timer_side",
+                            "texture": "byteforgelabs_component_slab_side",
                             "render_method": "opaque"
                         },
                         "up": {
-                            "texture": "byteforgelabs_pulse_delayer_top_on",
+                            "texture": "byteforgelabs_signal_inverter_top_on",
                             "render_method": "opaque"
                         }
                     }
