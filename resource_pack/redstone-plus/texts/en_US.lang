@@ -1,4 +1,4 @@
-pack.name=§4Redstone §fPlus§r v1.0.0
+pack.name=§4Redstone §fPlus§r v1.1.0
 pack.description=Adds new redstone components and tools.
 pack.author=Johan Loewen
 tile.byteforgelabs:pulse_timer.name=Pulse Timer
